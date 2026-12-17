@@ -49,7 +49,7 @@ export default function LoginPage() {
             onChange={(e) => setData({ ...user, password: e.target.value })}
           />
           <div className="mt-30 w-full flex items-center justify-center">
-            <Button onClick={handleSubmit} className="">
+            <Button onClick={handleSubmit} className="bg-primary">
               Iniciar Sesion
             </Button>
           </div>

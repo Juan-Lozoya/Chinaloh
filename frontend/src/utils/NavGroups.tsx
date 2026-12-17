@@ -16,7 +16,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { label: "Buscar & Ver", to: "/home", icon: <Clapperboard size={20} /> },
       { label: "Explorar", to: "/explore", icon: <Compass size={20} /> },
-      { label: "Guardados", to: "/bookmarks", icon: <Bookmark size={20} /> },
+      // { label: "Guardados", to: "/bookmarks", icon: <Bookmark size={20} /> },
     ],
   },
 ];

@@ -1,18 +1,17 @@
-import { Button } from "@heroui/react"
-import { Link } from "@tanstack/react-router"
+import HeaderLanding from "./components/header";
+import HeroLanding from "./components/hero";
+import FeaturesLanding from "./components/features";
+import FooterLanding from "./components/footer";
 
-export default function LandingPage(){
-    return (
-        <>
-            <div className="min-h-screen flex items-center justify-center ">
-                <div className="grid justify-items-center space-y-2">
-                    <h1>Under Development</h1>
-                    <span>Please Go to the next route</span>
-                    <Link to="/home">
-                        <Button>Home</Button>
-                    </Link>
-                </div>
-            </div> 
-        </>
-    )
+export default function LandingPage() {
+  return (
+    <>
+      <HeaderLanding />
+      <main>
+        <HeroLanding />
+        <FeaturesLanding />
+      </main>
+      <FooterLanding />
+    </>
+  );
 }

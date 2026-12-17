@@ -34,7 +34,7 @@ export default function HomeDashboard() {
           onChange={(e) => setSearch(e.target.value)}
           className="w-80"
         />
-        <Button onClick={handleSearch} className="bg-black text-white">
+        <Button onClick={handleSearch} className="bg-primary text-white">
           Buscar
         </Button>
       </div>
@@ -63,7 +63,7 @@ export default function HomeDashboard() {
                     <Accordion.Body className="text-sm text-gray-600">
                       {item.overview || "Not found"}
                       <Button
-                        className="mt-4 w-full bg-black text-white"
+                        className="mt-4 w-full bg-primary text-white"
                         onClick={() => setSelectedMovie(String(item.id))}
                       >
                         Ver pelicula
