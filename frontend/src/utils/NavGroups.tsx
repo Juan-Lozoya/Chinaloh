@@ -1,4 +1,4 @@
-import { Clapperboard, Bookmark, Compass } from "lucide-react";
+import { Clapperboard, Compass } from "lucide-react";
 
 interface NavItem {
   label: string;
