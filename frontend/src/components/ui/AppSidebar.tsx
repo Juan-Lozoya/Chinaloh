@@ -4,7 +4,7 @@ import { useState } from "react";
 import { NAV_GROUPS } from "@/utils/NavGroups";
 import SidebarLink from "../SidebarLink";
 import { useAuth } from "@/store/hooks";
-import favicon from "@/../public/favicon.ico"
+import favicon from "@/../src/assets/favicon.ico";
 
 export default function AppSidebar() {
   const [collapsed, setCollapsed] = useState(false);
@@ -26,7 +26,7 @@ export default function AppSidebar() {
     >
       <div className="flex items-center gap-3 px-4 py-5 min-h-16">
         <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 bg-gray-200/70">
-          <img src={favicon} alt="" className="rounded-full"/>
+          <img src={favicon} alt="" className="rounded-full" />
         </div>
         {!collapsed && (
           <span className="font-semibold text-foreground tracking-tight whitespace-nowrap">

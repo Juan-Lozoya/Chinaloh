@@ -18,7 +18,8 @@ import LoginPage from "./routes/auth/login";
 // import RegisterPage from "./routes/auth/register";
 import HomeDashboard from "./routes/dashboard/home";
 import BookmarkDashboardPage from "./routes/dashboard/bookmarks";
-import ExploreDashboardPage from "./routes/dashboard/explore";
+// import ExploreDashboardPage from "./routes/dashboard/explore";
+import ExploreIndex from "./routes/dashboard/explore/index";
 import LandingPage from "./routes/landing";
 
 interface RouterContext {
@@ -47,20 +48,18 @@ const authLayoutRoot = createRoute({
     try {
       await context.queryClient.fetchQuery({
         ...authQueryOptions,
-        staleTime: 0
+        staleTime: 0,
       });
 
       throw redirect({ to: "/home" });
-    } catch(error){
-      if(isRedirect(error))
-        throw error;
+    } catch (error) {
+      if (isRedirect(error)) throw error;
 
-      if(isAxiosError(error) && error.response?.status == 401)
-        return;
+      if (isAxiosError(error) && error.response?.status == 401) return;
 
       throw error;
     }
-  }
+  },
 });
 
 const pagesLayoutRoot = createRoute({
@@ -71,10 +70,10 @@ const pagesLayoutRoot = createRoute({
     try {
       await context.queryClient.fetchQuery({
         ...authQueryOptions,
-        staleTime: 0
+        staleTime: 0,
       });
     } catch (error) {
-      if(isAxiosError(error) && error.response?.status == 401)
+      if (isAxiosError(error) && error.response?.status == 401)
         throw redirect({ to: "/login", search: { redirect: location.href } });
       throw error;
     }
@@ -109,7 +108,7 @@ const bookmarkDashboard = createRoute({
 const exploreDashboard = createRoute({
   getParentRoute: () => pagesLayoutRoot,
   path: "/explore",
-  component: ExploreDashboardPage,
+  component: ExploreIndex,
 });
 
 const routeTree = rootRoute.addChildren([

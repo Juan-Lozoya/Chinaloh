@@ -5,7 +5,7 @@ import { CarouselArrow } from "./ui/CarouselArrow";
 interface Movie {
   id: number;
   title: string;
-  poster_path: string;
+  poster_path: string | null;
   overview?: string;
 }
 
