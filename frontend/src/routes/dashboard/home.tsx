@@ -1,4 +1,11 @@
-import { Input, Button } from "@heroui/react";
+import {
+  Input,
+  Button,
+  Form,
+  Fieldset,
+  FieldGroup,
+  TextField,
+} from "@heroui/react";
 import { useState } from "react";
 import { Accordion } from "@heroui/react";
 import { searchMovie } from "@/services/search.service";
@@ -15,7 +22,8 @@ export default function HomeDashboard() {
   const [data, setData] = useState([]);
   const [selectedMovie, setSelectedMovie] = useState("");
 
-  const handleSearch = async () => {
+  const handleSearch = async (e: React.SyntheticEvent<HTMLFormElement>) => {
+    e.preventDefault();
     if (search.trim() == "") return;
     const result = await searchMovie(search);
 
@@ -25,18 +33,24 @@ export default function HomeDashboard() {
   };
 
   return (
-    <div className="w-full min-h-screen bg-white text-black p-8 flex flex-col gap-8 items-center">
+    <div className="w-full min-h-screen  text-black p-8 flex flex-col gap-8 items-center">
       <div className="flex items-center justify-center space-x-3 mt-10">
-        <Input
-          value={search}
-          type="text"
-          placeholder="Busca tu pelicula..."
-          onChange={(e) => setSearch(e.target.value)}
-          className="w-80"
-        />
-        <Button onClick={handleSearch} className="bg-primary text-white">
-          Buscar
-        </Button>
+        <Form onSubmit={handleSearch}>
+          <Fieldset className="grid-cols-2 grid">
+            <TextField aria-label="valueMovie">
+              <Input
+                value={search}
+                type="text"
+                placeholder="Busca tu pelicula..."
+                onChange={(e) => setSearch(e.target.value)}
+                className="w-80"
+              />
+            </TextField>
+            <Button type="submit" className="bg-primary text-white">
+              Buscar
+            </Button>
+          </Fieldset>
+        </Form>
       </div>
 
       {data.length ? (
