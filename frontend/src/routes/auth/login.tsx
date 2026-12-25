@@ -1,4 +1,12 @@
-import { Input, Button } from "@heroui/react";
+import {
+  Input,
+  Button,
+  Form,
+  Fieldset,
+  FieldGroup,
+  Label,
+  TextField,
+} from "@heroui/react";
 import { useAppDispatch } from "@/store/hooks";
 import { authService } from "@/services/auth.service";
 import { useNavigate } from "@tanstack/react-router";
@@ -14,7 +22,8 @@ export default function LoginPage() {
     password: "",
   });
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
+    e.preventDefault();
     if (user.username.length == 0 || user.password.length == 0) return;
 
     try {
@@ -36,24 +45,40 @@ export default function LoginPage() {
           <h2 className="font-semibold text-2xl self-center flex">Chinaloh</h2>
         </div>
 
-        <div className="mt-20 grid space-y-3">
-          <Input
-            type="text"
-            placeholder="Nombre de Usuario"
-            onChange={(e) => setData({ ...user, username: e.target.value })}
-          />
-
-          <Input
-            type="password"
-            placeholder="Contraseña"
-            onChange={(e) => setData({ ...user, password: e.target.value })}
-          />
-          <div className="mt-30 w-full flex items-center justify-center">
-            <Button onClick={handleSubmit} className="bg-primary text-white">
-              Iniciar Sesion
-            </Button>
-          </div>
-        </div>
+        <Form onSubmit={handleSubmit}>
+          <Fieldset className="mt-20">
+            <FieldGroup>
+              <TextField>
+                <Label>Nombre de Usuario</Label>
+                <Input
+                  type="text"
+                  placeholder="Juanito"
+                  onChange={(e) =>
+                    setData({ ...user, username: e.target.value })
+                  }
+                />
+              </TextField>
+              <TextField>
+                <Label>Contraseña</Label>
+                <Input
+                  type="password"
+                  placeholder="P4ssw0rd"
+                  onChange={(e) =>
+                    setData({ ...user, password: e.target.value })
+                  }
+                />
+              </TextField>
+            </FieldGroup>
+            <Fieldset.Actions>
+              <Button
+                type="submit"
+                className="w-full items-center justify-center bg-primary hover:bg-primary/80 text-white"
+              >
+                Iniciar Sesion
+              </Button>
+            </Fieldset.Actions>
+          </Fieldset>
+        </Form>
       </div>
     </>
   );
