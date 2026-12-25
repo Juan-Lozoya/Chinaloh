@@ -1,11 +1,4 @@
-import {
-  Input,
-  Button,
-  Form,
-  Fieldset,
-  FieldGroup,
-  TextField,
-} from "@heroui/react";
+import { Input, Button, Form, Fieldset, TextField } from "@heroui/react";
 import { useState } from "react";
 import { Accordion } from "@heroui/react";
 import { searchMovie } from "@/services/search.service";
